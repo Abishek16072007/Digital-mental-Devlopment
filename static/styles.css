@@ -1,0 +1,1071 @@
+/* ----------------------
+   Global Styles
+---------------------- */
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f0f8ff;
+  color: #333;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+/* ----------------------
+   Navbar
+---------------------- */
+nav {
+  background: #6AC1FF;
+  padding: 12px 20px;
+  text-align: center;
+}
+nav a {
+  margin: 0 12px;
+  color: white;
+  font-weight: bold;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ----------------------
+   Login Page
+---------------------- */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(180deg, #6AC1FF, #B693FF);
+}
+
+.login-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 350px;
+  transition: all 0.3s ease;
+}
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+.login-card .logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4B0082;
+  margin-bottom: 10px;
+}
+.login-card .subtitle {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 25px;
+}
+.login-card input[type="email"] {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+.login-card button {
+  width: 100%;
+  padding: 12px 0;
+  background: #4B0082;
+  color: white;
+}
+.login-card button:hover {
+  background: #6A0DAD;
+}
+.login-card a {
+  display: block;
+  margin-top: 15px;
+  color: #4B0082;
+  font-size: 0.9rem;
+}
+.login-card a:hover {
+  text-decoration: underline;
+}
+
+/* ----------------------
+   Dashboard
+---------------------- */
+.dashboard-wrapper {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(180deg, #f0f9ff, #e6e0ff);
+  min-height: 100vh;
+}
+
+.dashboard-wrapper .greeting {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4B0082;
+  margin-bottom: 5px;
+}
+.dashboard-wrapper .subtitle {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* Card grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Card style */
+.card {
+  background: linear-gradient(135deg, #ffffff, #f5f5ff);
+  border-radius: 20px;
+  padding: 25px 10px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+.card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+.card .label {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Specific card colors */
+.game-card { background: linear-gradient(135deg,#ffb347,#ffcc33); }
+.scan-card { background: linear-gradient(135deg,#6a11cb,#2575fc); }
+.chatbot-card { background: linear-gradient(135deg,#43cea2,#185a9d); }
+.survey-card { background: linear-gradient(135deg,#f7971e,#ffd200); }
+.contact-card { background: linear-gradient(135deg,#ff5f6d,#ffc371); }
+.motivation-card { background: linear-gradient(135deg,#00c6ff,#0072ff); }
+
+/* ----------------------
+   PHQ-9 / Questionnaires
+---------------------- */
+.question-block {
+  text-align: left;
+  margin: 20px auto;
+  padding: 15px;
+  max-width: 500px;
+  background: #f0f8ff;
+  border-radius: 10px;
+}
+.question-block p {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+button[type="submit"] {
+  background: #4B0082;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+button[type="submit"]:hover {
+  background: #6A0DAD;
+}
+
+/* ----------------------
+   Chatbot
+---------------------- */
+.chatbox {
+  max-width: 600px;
+  margin: 20px auto;
+  background: #f0f8ff;
+  border-radius: 15px;
+  padding: 15px;
+}
+.bot-msg {
+  background: #e0e0e0;
+  padding: 10px 15px;
+  border-radius: 12px;
+  margin: 8px 0;
+  text-align: left;
+}
+.student-msg {
+  background: #4B0082;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  margin: 8px 0;
+  text-align: right;
+}
+.chatbox input {
+  width: 80%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+.chatbox button {
+  width: 15%;
+  padding: 10px;
+  margin-left: 5px;
+  border-radius: 12px;
+  background: #4B0082;
+  color: white;
+}
+
+/* Game Page */
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.game-buttons button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    background: #6AC1FF;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.game-buttons button:hover {
+    background: #5bb0e5;
+}
+
+.game-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.garden {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to top, #c0f7c0, #ffffff);
+    border-radius: 15px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.flower {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 15px 15px, #ff66b2, #ffccff);
+    border-radius: 50%;
+    left: var(--x);
+    top: var(--y);
+    transition: transform 0.5s ease;
+}
+
+.flower:hover {
+    transform: scale(1.5) rotate(15deg);
+}
+
+.balloons-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: #ffe6e6;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.balloon {
+    position: absolute;
+    bottom: 0;
+    width: 40px;
+    height: 50px;
+    background: radial-gradient(circle at 20px 25px, #ff6666, #ffcccc);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.balloon:hover {
+    transform: scale(1.2);
+}
+
+.breathe-circle {
+    margin: 30px auto;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at center, #6AC1FF, #B693FF);
+    border-radius: 50%;
+    transition: width 0.1s, height 0.1s;
+
+}
+/* Mood Garden */
+.garden { position: relative; width: 100%; height: 200px; background: linear-gradient(to top, #c0f7c0, #ffffff); border-radius: 15px; margin-bottom: 20px; overflow: hidden; transition: background 1s;}
+.flower { position: absolute; width: 30px; height: 30px; background: radial-gradient(circle at 15px 15px, #ff66b2, #ffccff); border-radius: 50%; transition: transform 0.5s ease; cursor: pointer;}
+.flower:hover { transform: scale(1.5) rotate(15deg);}
+
+/* Stress Smash */
+.balloons-container { position: relative; width: 100%; height: 200px; background: #ffe6e6; border-radius: 15px; overflow: hidden; margin-bottom: 20px; }
+.balloon { position: absolute; bottom: 0; width: 40px; height: 50px; border-radius: 50%; text-align:center; font-size:1.2rem; cursor: pointer; transition: transform 0.3s;}
+.balloon:hover { transform: scale(1.2); }
+
+/* Breathe & Balance */
+.breathe-circle { margin: 30px auto; width: 50px; height: 50px; background: radial-gradient(circle at center, #6AC1FF, #B693FF); border-radius: 50%; transition: width 0.1s, height 0.1s; }
+/* ----------------- Game Buttons (Action buttons) ----------------- */
+.game-container button {
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: 3px solid #6AC1FF;  /* clearly visible border */
+    background: #ffffff;         /* white background to stand out */
+    color: #6AC1FF;              /* text color matching app theme */
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.game-container button:hover {
+    background: #6AC1FF;        /* fill with theme color on hover */
+    color: #fff;                 /* text turns white */
+    transform: translateY(-3px); /* subtle lift effect */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Add spacing around buttons for clarity */
+.game-container button:not(:last-child) {
+    margin-bottom: 15px;
+}
+
+/* ----------------- Facial Scan ----------------- */
+.scan-area-wrapper {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.scan-circle {
+    width: 180px;
+    height: 180px;
+    border: 4px solid #6AC1FF;
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(106,193,255,0.5);
+}
+
+.scan-circle.scanning {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 15px rgba(106,193,255,0.5); transform: scale(1); }
+    50% { box-shadow: 0 0 30px rgba(106,193,255,0.8); transform: scale(1.05); }
+    100% { box-shadow: 0 0 15px rgba(106,193,255,0.5); transform: scale(1); }
+}
+
+#startScanBtn {
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: 3px solid #6AC1FF;
+    background: #ffffff;
+    color: #6AC1FF;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#startScanBtn:hover {
+    background: #6AC1FF;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.secure-note {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* -------------------- Back Button -------------------- */
+a.back-btn {
+    text-decoration: none;
+    color: #6AC1FF;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 16px;
+    transition: color 0.3s, transform 0.2s;
+}
+
+a.back-btn:hover {
+    color: #B693FF;
+    transform: translateX(-3px);
+}
+
+/* -------------------- Chat Area -------------------- */
+#chat-box {
+    height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f0f4ff;
+    border-radius: 15px;
+    border: 2px solid #6AC1FF;
+    display: flex;
+    flex-direction: column;
+}
+
+/* -------------------- Chat Messages -------------------- */
+#chat-box .user-msg {
+    background: #6AC1FF;
+    color: #fff;
+    border-radius: 12px;
+    padding: 8px 12px;
+    max-width: 80%;
+    align-self: flex-end;
+    margin-bottom: 10px;
+    margin-left: 20%;
+}
+
+#chat-box .bot-msg {
+    background: #e0e0e0;
+    color: #000;
+    border-radius: 12px;
+    padding: 8px 12px;
+    max-width: 80%;
+    align-self: flex-start;
+    margin-bottom: 10px;
+    margin-right: 20%;
+}
+
+/* -------------------- Input Area -------------------- */
+#user-input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #6AC1FF;
+    outline: none;
+}
+
+#send-btn {
+    padding: 10px 20px;
+    background: #6AC1FF;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+}
+
+#send-btn:hover {
+    background: #B693FF;
+    transform: scale(1.05);
+}
+
+/* -------------------- Scrollbar -------------------- */
+#chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chat-box::-webkit-scrollbar-track {
+    background: #f0f4ff;
+    border-radius: 8px;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+    background: #6AC1FF;
+    border-radius: 8px;
+}
+
+/* Back Button */
+a.back-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #6AC1FF;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 16px;
+    border: 2px solid #6AC1FF;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+a.back-btn:hover {
+    background-color: #6AC1FF;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Counselor Card */
+.counselor-card {
+    background: #f0f4ff;
+    border: 2px solid #6AC1FF;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.counselor-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.counselor-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+/* Action Buttons */
+.counselor-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+.action-btn {
+    flex: 1;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px 0;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.call-btn {
+    background: #6AC1FF;
+    color: #fff;
+    border: 2px solid #6AC1FF;
+}
+
+.message-btn {
+    background: #B693FF;
+    color: #fff;
+    border: 2px solid #B693FF;
+}
+
+.schedule-btn {
+    background: #FFB347;
+    color: #fff;
+    border: 2px solid #FFB347;
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* Motivation Page */
+.motivation-card {
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    color: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.motivation-card .quote {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.motivation-card .tip {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.media-section h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+iframe {
+    border-radius: 12px;
+}
+
+/* ----------------------
+   Dashboard & Card Hover Animation
+---------------------- */
+.card, .game-card, .scan-card, .chatbot-card, .survey-card, .contact-card, .motivation-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+}
+.card:hover, .game-card:hover, .scan-card:hover, .chatbot-card:hover, .survey-card:hover, .contact-card:hover, .motivation-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    filter: brightness(1.1);
+}
+
+/* ----------------------
+   Game Floating Animations
+---------------------- */
+@keyframes floatFlower {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(5deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+.flower {
+    animation: floatFlower 3s infinite ease-in-out;
+}
+
+@keyframes floatBalloon {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+.balloon {
+    animation: floatBalloon 4s infinite ease-in-out;
+}
+
+/* ----------------------
+   Facial Scan Glow
+---------------------- */
+.scan-circle.scanning {
+    animation: pulse 1s infinite, glow 2s infinite alternate;
+}
+@keyframes glow {
+    0% { box-shadow: 0 0 20px rgba(106,193,255,0.5); }
+    50% { box-shadow: 0 0 35px rgba(106,193,255,0.8); }
+    100% { box-shadow: 0 0 20px rgba(106,193,255,0.5); }
+}
+
+/* ----------------------
+   Chat Message Animations
+---------------------- */
+#chat-box .user-msg, #chat-box .bot-msg {
+    opacity: 0;
+    animation: fadeInMsg 0.5s forwards;
+}
+@keyframes fadeInMsg {
+    to { opacity: 1; }
+}
+#user-input:focus {
+    border-color: #B693FF;
+    box-shadow: 0 0 8px rgba(182,147,255,0.6);
+    transition: all 0.3s ease;
+}
+
+/* ----------------------
+   Button Hover Enhancements
+---------------------- */
+button, .action-btn, #send-btn, #startScanBtn, .game-container button {
+    transition: all 0.3s ease;
+}
+button:hover, .action-btn:hover, #send-btn:hover, #startScanBtn:hover, .game-container button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ----------------------
+   Back Button Glow
+---------------------- */
+a.back-btn:hover {
+    background-color: #6AC1FF;
+    color: #fff;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* ----------------------
+   Motivation Media Animations
+---------------------- */
+.motivation-card iframe {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.motivation-card iframe:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* ----------------------
+   Fade-In on Scroll (CSS Only)
+---------------------- */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+}
+
+/* Optional: stagger for multiple cards */
+.card-grid .card:nth-child(1) { animation-delay: 0.1s; }
+.card-grid .card:nth-child(2) { animation-delay: 0.2s; }
+.card-grid .card:nth-child(3) { animation-delay: 0.3s; }
+.card-grid .card:nth-child(4) { animation-delay: 0.4s; }
+.card-grid .card:nth-child(5) { animation-delay: 0.5s; }
+.card-grid .card:nth-child(6) { animation-delay: 0.6s; }
+.card-grid .card:nth-child(7) { animation-delay: 0.7s; }
+.card-grid .card:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------
+   Floating Section Backgrounds
+---------------------- */
+.dashboard-wrapper, .game-container, .motivation-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-wrapper::before,
+.game-container::before,
+.motivation-card::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle at 50% 50%, rgba(182,147,255,0.05), transparent 70%);
+    animation: floatBg 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatBg {
+    0% { transform: rotate(0deg) translateX(0) translateY(0); }
+    50% { transform: rotate(180deg) translateX(10px) translateY(10px); }
+    100% { transform: rotate(360deg) translateX(0) translateY(0); }
+}
+
+/* ----------------------
+   Optional: Button Hover Bounce
+---------------------- */
+button:hover, .card:hover, a.back-btn:hover {
+    animation: bounceHover 0.4s;
+}
+
+@keyframes bounceHover {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+/* ---------------------- Slide-in for greeting and subtitle ---------------------- */
+.dashboard-wrapper .greeting,
+.dashboard-wrapper .subtitle {
+    opacity: 0;
+    transform: translateY(-30px);
+    animation: slideFadeIn 1s forwards;
+}
+
+.dashboard-wrapper .subtitle {
+    animation-delay: 0.3s; /* subtitle appears slightly after greeting */
+}
+
+/* Slide + Fade animation */
+@keyframes slideFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logout-btn {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 2px solid #FF4B4B;
+    background: #fff;
+    color: #FF4B4B;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #FF4B4B;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,75,75,0.3);
+}
+
+/* Wrapper */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #8ec5fc 0%, #e0c3fc 100%);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Card */
+.login-card {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  text-align: center;
+  width: 350px;
+}
+
+/* Title */
+.login-card .logo {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.login-card .subtitle {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Input box wrapper */
+.input-box {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.input-box label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+/* Input fields */
+.input-box input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-box input:focus {
+  outline: none;
+  border-color: #6c63ff;
+  box-shadow: 0 0 5px rgba(108, 99, 255, 0.3);
+}
+
+/* Button */
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-card button:hover {
+  background: #574bdb;
+}
+
+/* Forgot link */
+.login-card a {
+  display: block;
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color: #6c63ff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.login-card a:hover {
+  color: #574bdb;
+}
+/* Admin Wrapper */
+.admin-wrapper {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Card Layout */
+.admin-card {
+    background: #fff;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Titles */
+.admin-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.admin-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+/* Input Boxes */
+.input-box {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.input-box label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.input-box input {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.input-box input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* Students Table */
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.students-table th, .students-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.students-table th {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 5px 5px 0 0;
+}
+
+.students-table tr:hover {
+    background-color: rgba(0,123,255,0.1);
+    transition: background 0.3s ease;
+}
+
+.btn-edit {
+    background-color: #ffc107;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-left: 5px;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.btn-cancel {
+    display: inline-block;
+    background-color: #6c757d;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.btn-cancel:hover {
+    background-color: #5a6268;
+}

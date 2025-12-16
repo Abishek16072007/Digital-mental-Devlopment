@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper fade-in-section">
+
+  <!-- Logout Button -->
+  <a href="{{ url_for('logout') }}" class="back-btn logout-btn" style="position:absolute; top:20px; right:20px;">Logout</a>
+
+  <h2 class="greeting fade-in-section">Hi Dear 👋</h2>
+  <p class="subtitle fade-in-section">How's your energy? Everything okay?</p>
+
+  <div class="card-grid">
+    <a href="{{ url_for('game') }}" class="card game-card fade-in-section">
+      <div class="icon">🎮</div>
+      <div class="label">Mood Garden</div>
+    </a>
+    <a href="{{ url_for('facialscan') }}" class="card scan-card fade-in-section">
+      <div class="icon">😊</div>
+      <div class="label">Facial Recognition</div>
+    </a>
+    <a href="{{ url_for('chatbot') }}" class="card chatbot-card fade-in-section">
+      <div class="icon">💬</div>
+      <div class="label">Chatbot</div>
+    </a>
+    <a href="{{ url_for('questionnaires') }}" class="card survey-card fade-in-section">
+      <div class="icon">📝</div>
+      <div class="label">Questionnaires</div>
+    </a>
+    <a href="{{ url_for('contact') }}" class="card contact-card fade-in-section">
+      <div class="icon">📞</div>
+      <div class="label">Contact Counselor</div>
+    </a>
+    <a href="{{ url_for('motivation') }}" class="card motivation-card fade-in-section">
+      <div class="icon">🌟</div>
+      <div class="label">Motivation</div>
+    </a>
+  </div>
+</div>
+
+<!-- Fade-in animation script -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const faders = document.querySelectorAll(".fade-in-section");
+  faders.forEach((el, i) => {
+    setTimeout(() => {
+      el.style.opacity = 1;
+      el.style.transform = "translateY(0)";
+    }, i * 150); // stagger fade-in
+  });
+});
+</script>
+{% endblock %}

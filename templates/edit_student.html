@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="admin-wrapper fade-in-section">
+    <h1 class="admin-title">Edit Student</h1>
+    <div class="admin-card">
+        <form method="POST">
+            <div class="input-box">
+                <label for="student_id">Student ID</label>
+                <input type="text" name="student_id" value="{{ student.student_id }}" required>
+            </div>
+            <div class="input-box">
+                <label for="email">Email</label>
+                <input type="email" name="email" value="{{ student.email }}" required>
+            </div>
+            <button type="submit" class="btn-primary">Update Student</button>
+            <a href="{{ url_for('admin') }}" class="btn-cancel">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

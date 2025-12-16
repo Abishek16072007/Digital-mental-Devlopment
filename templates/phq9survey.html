@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper">
+    <a href="{{ url_for('dashboard') }}" class="back-btn">← Back to Dashboard</a>
+<div class="dashboard-wrapper">
+    <h2 class="greeting">Hi Dear 👋</h2>
+    <p class="subtitle">How have you been feeling over the last 2 weeks?</p>
+
+    <form action="{{ url_for('submit_phq9') }}" method="POST">
+        <div class="question-block">
+            <p>1️⃣ Little interest or pleasure in doing things?</p>
+            <label><input type="radio" name="q1" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q1" value="1"> Several days</label><br>
+            <label><input type="radio" name="q1" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q1" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="question-block">
+            <p>2️⃣ Feeling down, depressed, or hopeless?</p>
+            <label><input type="radio" name="q2" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q2" value="1"> Several days</label><br>
+            <label><input type="radio" name="q2" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q2" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="question-block">
+            <p>3️⃣ Trouble falling or staying asleep, or sleeping too much?</p>
+            <label><input type="radio" name="q3" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q3" value="1"> Several days</label><br>
+            <label><input type="radio" name="q3" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q3" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="question-block">
+            <p>4️⃣ Feeling tired or having little energy?</p>
+            <label><input type="radio" name="q4" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q4" value="1"> Several days</label><br>
+            <label><input type="radio" name="q4" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q4" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="question-block">
+            <p>5️⃣ Poor appetite or overeating?</p>
+            <label><input type="radio" name="q5" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q5" value="1"> Several days</label><br>
+            <label><input type="radio" name="q5" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q5" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="question-block">
+            <p>6️⃣ Feeling bad about yourself — or that you are a failure?</p>
+            <label><input type="radio" name="q6" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q6" value="1"> Several days</label><br>
+            <label><input type="radio" name="q6" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q6" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="question-block">
+            <p>7️⃣ Trouble concentrating on things, such as reading or lectures?</p>
+            <label><input type="radio" name="q7" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q7" value="1"> Several days</label><br>
+            <label><input type="radio" name="q7" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q7" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="question-block">
+            <p>8️⃣ Moving or speaking so slowly that others could notice? Or being fidgety/restless?</p>
+            <label><input type="radio" name="q8" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q8" value="1"> Several days</label><br>
+            <label><input type="radio" name="q8" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q8" value="3"> Nearly every day</label>
+        </div>
+
+        <div class="question-block">
+            <p>9️⃣ Thoughts that you would be better off dead or hurting yourself?</p>
+            <label><input type="radio" name="q9" value="0" required> Not at all</label><br>
+            <label><input type="radio" name="q9" value="1"> Several days</label><br>
+            <label><input type="radio" name="q9" value="2"> More than half the days</label><br>
+            <label><input type="radio" name="q9" value="3"> Nearly every day</label>
+        </div>
+
+        <button type="submit">Submit Survey</button>
+    </form>
+</div>
+{% endblock %}

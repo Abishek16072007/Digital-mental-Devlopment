@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper">
+    <a href="{{ url_for('dashboard') }}" class="back-btn">← Back to Dashboard</a>
+<div class="dashboard-wrapper" style="text-align:center; margin-top:40px;">
+    <h2 class="greeting">Hi Dear 👋</h2>
+    <p class="subtitle">How's your energy? Everything okay?</p>
+
+    <div class="scan-area-wrapper">
+        <!-- Scan Form -->
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required onchange="previewImage(event)" style="margin:15px 0; padding:5px; border-radius:8px;">
+            <br>
+            <button type="submit" style="padding:12px 25px; border-radius:12px; border:3px solid #6AC1FF; background:#ffffff; color:#6AC1FF; font-weight:bold; cursor:pointer; transition:0.3s; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+                Start Scan 🔍
+            </button>
+        </form>
+
+        <!-- Circular scan placeholder -->
+        <div class="scan-circle" style="width:180px; height:180px; border:4px solid #6AC1FF; border-radius:50%; margin:20px auto; display:flex; justify-content:center; align-items:center; font-size:3rem; box-shadow:0 0 15px rgba(106,193,255,0.5);">
+            <span>📷</span>
+        </div>
+
+        <!-- Result -->
+        {% if result %}
+            <div class="result" style="margin-top:20px; font-size:20px;">
+                Detected Mood: <strong>{{ result.label }}</strong>
+                {% if result.label == 'Smiling' %}
+                    <span class="emoji" style="font-size:40px; margin-left:10px;">😄</span>
+                {% else %}
+                    <span class="emoji" style="font-size:40px; margin-left:10px;">😐</span>
+                {% endif %}
+            </div>
+            <div class="probability-bar" style="width:250px; margin:10px auto; height:15px; background:#ccc; border-radius:12px; overflow:hidden;">
+                <div class="probability-fill" style="width: {{ result.probability*100 }}%; height:15px; background:linear-gradient(90deg,#6AC1FF,#B693FF); border-radius:12px;"></div>
+            </div>
+            <img src="data:image/png;base64,{{ image_data }}" alt="Uploaded Image" style="margin-top:15px; border-radius:12px; max-width:250px; border:2px solid #fff;">
+        {% endif %}
+
+        <p class="secure-note" style="margin-top:10px; font-size:0.9rem; color:#555;">Your data is safe 🔒</p>
+    </div>
+</div>
+
+<script>
+function previewImage(event) {
+    const reader = new FileReader();
+    reader.onload = function(){
+        const output = document.getElementById('preview');
+        output.src = reader.result;
+        output.style.display = 'block';
+    };
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+{% endblock %}

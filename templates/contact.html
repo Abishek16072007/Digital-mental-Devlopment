@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper">
+
+    <!-- Back Button -->
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <h2 class="greeting">Hi Dear 👋</h2>
+    <p class="subtitle">Need help? Contact your counselor below!</p>
+
+    <!-- Counselor Card -->
+    <div class="counselor-card">
+        <img src="{{ url_for('static', filename='images/counselor.jpg') }}" alt="Counselor Photo" class="counselor-photo">
+        <h3>Jane Doe</h3>
+        <p>Student Counselor</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="counselor-actions">
+        <a href="tel:+1234567890" class="action-btn call-btn">📞 Call</a>
+        <a href="mailto:counselor@example.com" class="action-btn message-btn">💬 Message</a>
+        <a href="#" class="action-btn schedule-btn">📅 Schedule</a>
+    </div>
+
+</div>
+{% endblock %}

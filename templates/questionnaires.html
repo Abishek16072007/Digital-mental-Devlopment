@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper">
+    <h2 class="greeting">Hi Dear 👋</h2>
+    <p class="subtitle">Let's check in today with a quick survey!</p>
+
+    <div class="card-grid">
+        <div class="question-block">
+            <p>📝 Daily Mood & Stress Survey (PHQ-9)</p>
+            <form action="{{ url_for('phq9survey') }}" method="GET">
+                <button type="submit">Start Survey</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

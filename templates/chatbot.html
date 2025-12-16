@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper" style="margin-top:30px; max-width:500px; margin-left:auto; margin-right:auto;">
+
+    <!-- Back Button as bordered button -->
+<a href="{{ url_for('dashboard') }}" style="
+    display:inline-block;
+    text-decoration:none;
+    color:#6AC1FF;
+    font-weight:bold;
+    font-size:16px;
+    padding:8px 16px;
+    border:2px solid #6AC1FF;
+    border-radius:12px;
+    margin-bottom:20px;
+    transition: all 0.3s ease;
+">
+    ← Back to Dashboard
+</a>
+
+
+    <h2 class="greeting" style="text-align:center; margin-bottom:10px;">Hi Dear 👋</h2>
+    <p class="subtitle" style="text-align:center; margin-bottom:20px;">How's your day going? Chat with me!</p>
+
+    <!-- Chat Area -->
+    <div id="chat-box" style="height:400px; overflow-y:auto; padding:15px; background:#f0f4ff; border-radius:15px; border:2px solid #6AC1FF;">
+        <!-- Messages will appear here -->
+    </div>
+
+    <!-- Input Area -->
+    <div style="margin-top:15px; display:flex; gap:10px;">
+        <input id="user-input" type="text" placeholder="Type your message..." style="flex:1; padding:10px; border-radius:12px; border:2px solid #6AC1FF; outline:none;">
+        <button id="send-btn" style="padding:10px 20px; background:#6AC1FF; color:#fff; border:none; border-radius:12px; cursor:pointer; font-weight:bold;">Send</button>
+    </div>
+</div>
+
+<script>
+// Simple frontend chatbot simulation
+const chatBox = document.getElementById("chat-box");
+const userInput = document.getElementById("user-input");
+const sendBtn = document.getElementById("send-btn");
+
+// Example bot responses
+const botResponses = [
+    "I'm here to help you! 😊",
+    "Remember to take deep breaths.",
+    "How are you feeling today?",
+    "Would you like to play a mood-boosting game?",
+    "Keep up the good work! 💪"
+];
+
+function appendMessage(sender, message){
+    const msgDiv = document.createElement("div");
+    msgDiv.textContent = message;
+    msgDiv.style.marginBottom = "10px";
+    msgDiv.style.padding = "8px 12px";
+    msgDiv.style.borderRadius = "12px";
+    msgDiv.style.maxWidth = "80%";
+
+    if(sender === "user"){
+        msgDiv.style.background = "#6AC1FF";
+        msgDiv.style.color = "#fff";
+        msgDiv.style.alignSelf = "flex-end";
+        msgDiv.style.marginLeft = "20%";
+    } else {
+        msgDiv.style.background = "#e0e0e0";
+        msgDiv.style.color = "#000";
+        msgDiv.style.alignSelf = "flex-start";
+        msgDiv.style.marginRight = "20%";
+    }
+
+    msgDiv.style.display = "inline-block";
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Send button click
+sendBtn.addEventListener("click", () => {
+    const message = userInput.value.trim();
+    if(message === "") return;
+    appendMessage("user", message);
+    userInput.value = "";
+
+    // Bot reply simulation
+    setTimeout(() => {
+        const botReply = botResponses[Math.floor(Math.random()*botResponses.length)];
+        appendMessage("bot", botReply);
+    }, 800);
+});
+
+// Enter key to send
+userInput.addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        sendBtn.click();
+    }
+});
+</script>
+{% endblock %}

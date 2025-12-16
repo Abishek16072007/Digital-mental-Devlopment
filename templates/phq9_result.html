@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper" style="text-align:center;">
+    <h2 class="greeting">Hi Dear 👋</h2>
+    <p class="subtitle">Here’s your PHQ-9 result:</p>
+
+    <div class="question-block" style="background: #f0f9ff; max-width:400px; margin:30px auto;">
+        <p style="font-size:1.5rem; font-weight:bold;">Score: {{ score }}</p>
+        <p style="font-size:1.2rem; margin-top:10px;">{{ message }}</p>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}">
+        <button>Back to Dashboard</button>
+    </a>
+</div>
+{% endblock %}

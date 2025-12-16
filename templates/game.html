@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper">
+    <a href="{{ url_for('dashboard') }}" class="back-btn">← Back to Dashboard</a>
+<div class="dashboard-wrapper">
+    <h2 class="greeting">Hi Dear 👋</h2>
+    <p class="subtitle">Play a game to relax and improve your mood!</p>
+
+    <div class="game-buttons">
+        <button onclick="showGame('moodGarden')">🌸 Mood Garden</button>
+        <button onclick="showGame('stressSmash')">💥 Stress Smash</button>
+        <button onclick="showGame('breatheBalance')">🌬️ Breathe & Balance</button>
+    </div>
+
+    <!-- Mood Garden -->
+    <div id="moodGarden" class="game-container">
+        <h3>Mood Garden 🌸</h3>
+        <div id="garden" class="garden"></div>
+        <button id="growBtn">Grow Flowers 🌱</button>
+    </div>
+
+    <!-- Stress Smash -->
+    <div id="stressSmash" class="game-container" style="display:none;">
+        <h3>Stress Smash 💥</h3>
+        <p>Stress Points Popped: <span id="score">0</span></p>
+        <div id="balloons-container" class="balloons-container"></div>
+        <button id="spawnBalloonBtn">Spawn Balloon 🎈</button>
+    </div>
+
+    <!-- Breathe & Balance -->
+    <div id="breatheBalance" class="game-container" style="display:none;">
+        <h3>Breathe & Balance 🌬️</h3>
+        <div class="breathe-circle" id="breatheCircle"></div>
+        <p id="breatheText">Get ready to breathe...</p>
+        <button id="startBreathingBtn">Start Breathing</button>
+    </div>
+</div>
+
+<script>
+// Switch Games
+function showGame(gameId){
+    document.querySelectorAll('.game-container').forEach(g => g.style.display = 'none');
+    document.getElementById(gameId).style.display = 'block';
+}
+
+// ---------- Mood Garden ----------
+const garden = document.getElementById('garden');
+const growBtn = document.getElementById('growBtn');
+let flowerCount = 0;
+
+growBtn.addEventListener('click', () => {
+    const newFlower = document.createElement('div');
+    newFlower.classList.add('flower');
+    newFlower.style.setProperty('--x', Math.floor(Math.random() * 300) + 'px');
+    newFlower.style.setProperty('--y', Math.floor(Math.random() * 200) + 'px');
+    newFlower.title = "😊"; // Hover emoji
+    garden.appendChild(newFlower);
+    flowerCount++;
+    // Background color changes
+    if(flowerCount < 5) garden.style.background = "linear-gradient(to top, #c0f7c0, #ffffff)";
+    else if(flowerCount < 10) garden.style.background = "linear-gradient(to top, #fff7c0, #ffffff)";
+    else garden.style.background = "linear-gradient(to top, #c0f0ff, #ffffff)";
+});
+
+// ---------- Stress Smash ----------
+const balloonsContainer = document.getElementById('balloons-container');
+const spawnBalloonBtn = document.getElementById('spawnBalloonBtn');
+let score = 0;
+
+spawnBalloonBtn.addEventListener('click', () => {
+    const balloon = document.createElement('div');
+    balloon.classList.add('balloon');
+    balloon.style.left = Math.random() * 300 + 'px';
+    balloon.textContent = ['📚','📝','⏰'][Math.floor(Math.random()*3)];
+    balloonsContainer.appendChild(balloon);
+    balloon.addEventListener('click', () => {
+        balloon.remove();
+        score++;
+        document.getElementById('score').textContent = score;
+        // Pop sound
+        const audio = new Audio('{{ url_for("static", filename="pop.mp3") }}');
+        audio.play();
+    });
+});
+
+// ---------- Breathe & Balance ----------
+const breatheCircle = document.getElementById('breatheCircle');
+const startBreathingBtn = document.getElementById('startBreathingBtn');
+const breatheText = document.getElementById('breatheText');
+let breatheInterval;
+
+startBreathingBtn.addEventListener('click', () => {
+    let size = 50;
+    let growing = true;
+    clearInterval(breatheInterval);
+    breatheInterval = setInterval(() => {
+        if(growing) size += 2;
+        else size -= 2;
+        if(size >= 150) growing = false;
+        if(size <= 50) growing = true;
+        breatheCircle.style.width = size + 'px';
+        breatheCircle.style.height = size + 'px';
+        breatheText.textContent = growing ? "Inhale 🌬️" : "Exhale 🌬️";
+    }, 100);
+});
+</script>
+{% endblock %}

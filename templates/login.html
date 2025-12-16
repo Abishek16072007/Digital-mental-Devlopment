@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-wrapper">
+  <div class="login-card">
+    <h1 class="logo">Mind Mate</h1>
+    <p class="subtitle">Take care of your mind and body today</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <!-- Email Box (First) -->
+      <div class="input-box">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="Enter your Email" 
+          required
+        >
+      </div>
+
+      <!-- Student ID Box (Next) -->
+      <div class="input-box">
+        <label for="student_id">Student ID</label>
+        <input 
+          type="text" 
+          id="student_id" 
+          name="student_id" 
+          placeholder="Enter your Student ID" 
+          required
+        >
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <a href="#">Forgot Email?</a>
+  </div>
+</div>
+{% endblock %}

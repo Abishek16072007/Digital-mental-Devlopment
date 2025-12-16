@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="admin-wrapper">
+    <h1 class="admin-title">Admin Panel – Manage Students</h1>
+
+    <!-- Add Student Form -->
+    <div class="admin-card">
+        <h2>Add New Student</h2>
+        <form method="POST">
+            <div class="input-box">
+                <label for="student_id">Student ID</label>
+                <input type="text" name="student_id" placeholder="Enter Student ID" required>
+            </div>
+            <div class="input-box">
+                <label for="email">Email</label>
+                <input type="email" name="email" placeholder="Enter Email" required>
+            </div>
+            <div class="input-box">
+                <label for="password">Admin Password</label>
+                <input type="password" name="password" placeholder="Enter Admin Password" required>
+            </div>
+            <button type="submit" class="btn-primary">Add Student</button>
+        </form>
+    </div>
+
+    <!-- Students Table -->
+    <div class="admin-card">
+        <h2>Existing Students</h2>
+        <table class="students-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student ID</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.student_id }}</td>
+                    <td>{{ s.email }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_student', id=s.id) }}" class="btn-edit">Edit</a>
+                        <form method="POST" action="{{ url_for('delete_student', id=s.id) }}" style="display:inline;">
+                            <button type="submit" class="btn-delete" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

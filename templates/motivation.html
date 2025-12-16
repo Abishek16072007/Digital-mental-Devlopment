@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper">
+
+    <!-- Back Button -->
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <h2 class="greeting">Hi Dear 👋</h2>
+    <p class="subtitle">How's your energy today? Everything okay?</p>
+
+    <!-- Motivation Card -->
+    <div class="motivation-card">
+        <h3 class="quote">"Believe you can and you're halfway there." – Theodore Roosevelt</h3>
+        <p class="tip">Today’s Tip: Take a short walk to refresh your mind 🚶‍♂️</p>
+
+        <!-- YouTube Embed -->
+        <div class="media-section">
+            <h4>Watch Uplifting Video:</h4>
+            <iframe width="100%" height="200" 
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                title="YouTube video" frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Spotify Embed -->
+        <div class="media-section" style="margin-top:15px;">
+            <h4>Listen to Motivational Music:</h4>
+            <iframe src="https://open.spotify.com/embed/track/3G5rIu2r3O6UE93V5T59xF" 
+                width="100%" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media">
+            </iframe>
+        </div>
+    </div>
+</div>
+{% endblock %}
